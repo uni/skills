@@ -99,8 +99,8 @@ If all test files share one kind, the type is `<scope>_<kind>_tests`. If the kin
 |---|---|---|
 | Class | `class <Name>` | `class SessionStore` |
 | Class constructor | `constructor(<arg>: <type>, ...)` | `constructor(ttl: number)` |
-| Component | `component` | `component` |
-| Service | `service` | `service` |
+| Component or Controller| `Component` or `Controller`| `Component` |
+| Service or Injectable| `Service` or `Injectable`| `Service` |
 | Method | `[<visibility>] <method> (<arg>: <type>, ...): <return type>` | `[private] get (key: string): Session \| undefined` |
 | Function | `func <name>(<arg>: <type>, ...): <return type>` | `func parseConfig(path: string): Config` |
 | Interface | `interface <Name>` | `interface Session` |
