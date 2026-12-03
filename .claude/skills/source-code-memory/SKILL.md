@@ -201,7 +201,7 @@ Creation calls return `skipped` for names that already exist. Those are not erro
 The graph lives in one JSONL file for this project:
 
 ```
-C:\Users\vital\WebstormProjects\aicomper\.agents\memory\source-code-memory.jsonl
+<path>/.claude/memory/source-code-memory.jsonl
 ```
 
 Create the `.agents\memory` folder if it does not exist. Use this exact path for every run, so the same graph is read and written by both skills and across sessions. Requires Node.js 24 or later.
@@ -217,13 +217,13 @@ stdio is the default transport. The MCP client starts the server as a child proc
 Use this to check that the server starts and to test it with the MCP Inspector:
 
 ```powershell
-npx -y @uniu/memory-graph-mcp --memory-file-path "C:\Users\vital\WebstormProjects\aicomper\.agents\memory\source-code-memory.jsonl"
+npx -y @uniu/memory-graph-mcp --memory-file-path "<absolute_path>/source-code-memory.jsonl"
 ```
 
 On Windows, `npx` is a batch script, so launch it through `cmd /c` when a program (rather than a shell) is starting it:
 
 ```powershell
-cmd /c npx -y @uniu/memory-graph-mcp --memory-file-path "C:\Users\vital\WebstormProjects\aicomper\.agents\memory\source-code-memory.jsonl"
+cmd /c npx -y @uniu/memory-graph-mcp --memory-file-path "<absolute_path>\source-code-memory.jsonl"
 ```
 
 ### Client configuration
@@ -240,7 +240,7 @@ Add this to the MCP client's configuration (for example `mcpServers` in `opencod
             "-y",
             "@uniu/memory-graph-mcp",
             "--memory-file-path",
-            "C:\\Users\\vital\\WebstormProjects\\aicomper\\.agents\\memory\\source-code-memory.jsonl"
+            "<absolute_path>\\source-code-memory.jsonl"
          ]
       }
    }
