@@ -206,6 +206,14 @@ The graph lives in one JSONL file for this project:
 
 Create the `.agents\memory` folder if it does not exist. Use this exact path for every run, so the same graph is read and written by both skills and across sessions. Requires Node.js 24 or later.
 
+### Replace the `<absolute_path>` placeholder
+
+On the first run, if this file still contains the `<absolute_path>` placeholder, replace every occurrence of it in this file with the real absolute path of the workspace root (for example `C:\Users\me\project` or `/home/me/project`), using forward slashes on non-Windows systems. This makes the storage path, command-line examples and client configuration concrete.
+
+- Replace only the placeholder text, never the surrounding `/source-code-memory.jsonl` or `\\source-code-memory.jsonl` parts.
+- Inside JSON strings, keep the doubled backslashes on Windows.
+- If the `<absolute_path>` placeholder is absent, this step is already done: skip it and change nothing.
+
 Optional limits `--max-entities`, `--max-relations` and `--max-file-bytes` can refuse writes. If a write is refused, remove stale entries before retrying.
 
 ## Running the server over stdio
