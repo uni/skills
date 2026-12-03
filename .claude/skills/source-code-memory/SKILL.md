@@ -98,20 +98,20 @@ If all test files share one kind, the type is `<scope>_<kind>_tests`. If the kin
 | Item | Observation format | Example |
 |---|---|---|
 | Class | `class <Name>` | `class SessionStore` |
-| Class constructor | `<Class> constructor(<arg>: <type>, ...)` | `SessionStore constructor(ttl: number)` |
-| Component | `component <Name>` | `component LoginForm` |
-| Service | `service <Name>` | `service AuthService` |
-| Method | `<Class>.<method> [<visibility>] (<arg>: <type>, ...): <return type>` | `SessionStore.get [private] (key: string): Session \| undefined` |
-| Function | `function <name>(<arg>: <type>, ...): <return type>` | `function parseConfig(path: string): Config` |
+| Class constructor | `constructor(<arg>: <type>, ...)` | `constructor(ttl: number)` |
+| Component | `component` | `component` |
+| Service | `service` | `service` |
+| Method | `<method> [<visibility>] (<arg>: <type>, ...): <return type>` | `get [private] (key: string): Session \| undefined` |
+| Function | `func <name>(<arg>: <type>, ...): <return type>` | `func parseConfig(path: string): Config` |
 | Interface | `interface <Name>` | `interface Session` |
 | Type | `type <Name>` | `type SessionId` |
-| Exported constant or variable | `exported constant <NAME>` or `exported variable <name>` | `exported constant MAX_TTL` |
+| Exported constant or variable | `const <NAME>` or `var <name>` | `const MAX_TTL` |
 
 Rules for the table:
 
 - Visibility is the language's own modifier: `public`, `private`, `protected`, `internal`, `package`, and so on. If the language has none, omit the bracket.
 - Argument and return types are the declared types, written as declared.
-- A callable with no arguments writes empty parentheses, for example `SessionStore.clear [public] ()`.
+- A callable with no arguments writes empty parentheses, for example `clear [public] ()`.
 - A callable with no output (no return value, or a return declared as `void`) omits the return part entirely.
 - An argument with no declared type is written as its name only.
 - Never write placeholder words for missing input or output, such as `untyped`, `undefined`, `any`, `unknown`, `void`, `none` or `null`.
