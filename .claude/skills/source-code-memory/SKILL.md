@@ -101,7 +101,7 @@ If all test files share one kind, the type is `<scope>_<kind>_tests`. If the kin
 | Class constructor | `constructor(<arg>: <type>, ...)` | `constructor(ttl: number)` |
 | Component | `component` | `component` |
 | Service | `service` | `service` |
-| Method | `<method> [<visibility>] (<arg>: <type>, ...): <return type>` | `get [private] (key: string): Session \| undefined` |
+| Method | `[<visibility>] <method> (<arg>: <type>, ...): <return type>` | `[private] get (key: string): Session \| undefined` |
 | Function | `func <name>(<arg>: <type>, ...): <return type>` | `func parseConfig(path: string): Config` |
 | Interface | `interface <Name>` | `interface Session` |
 | Type | `type <Name>` | `type SessionId` |
@@ -223,7 +223,7 @@ npx -y @uniu/memory-graph-mcp --memory-file-path "<absolute_path>/source-code-me
 On Windows, `npx` is a batch script, so launch it through `cmd /c` when a program (rather than a shell) is starting it:
 
 ```powershell
-cmd /c npx -y @uniu/memory-graph-mcp --memory-file-path "<absolute_path>\source-code-memory.jsonl"
+cmd /c npx -y @uniu/memory-graph-mcp --memory-file-path "<absolute_path>/source-code-memory.jsonl"
 ```
 
 ### Client configuration
