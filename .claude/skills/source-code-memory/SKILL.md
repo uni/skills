@@ -166,17 +166,18 @@ Create dependency entities before the relations that point at them.
 
 ## Naming rules
 
-- Default name: the basename (`session.ts`, `providers`). Names must be unique across the whole graph.
+- Default name: the basename (`auth.ts`, `auth`). Names must be unique across the whole graph.
 - Before creating an entity, check the graph for a collision. A candidate name collides when:
   - an existing entity has the same name for a different path, or
-  - the candidate equals a path segment of an existing qualified name (for example `auth` against `harness/src/app/features/auth`), or
+  - the candidate equals a path segment of an existing qualified name (for example `auth` against `api/src/app/features/auth`), or
   - an existing short name is a segment of the candidate's qualified name.
-- On collision, qualify both entries: the existing entry and the new one. The qualified name is the path relative to the workspace root, with `/` separators, for example `harness/src/app/features/auth/auth.service.ts`.
+- On collision, qualify both entries: the existing entry and the new one. Strive to shorten qualified names: use the basename prefixed by just one parent directory name, for example `20261120120000_my_name/migration.sql` for `/migrations/20261120120000_my_name/migration.sql`.
+- Only when that shortened name still collides (per the collision checks above), prepend more ancestor directory names until it is unique. Use the full path relative to the workspace root, with `/` separators, for example `api/src/app/features/auth/auth.service.ts`, only when no shorter suffix is unique.
 - Renaming the existing entry means: create the qualified entity with its observations, recreate its relations on the new name, then `delete_entities` the short name. Update the parent folder's observations to the new name.
 - A folder's observations list each child by its stored name (short or qualified).
 - Dependency entities are never qualified. An `export` name uses the imported file's stored name, so it is qualified when that file is.
 - Never overwrite an entry that belongs to another path. Never guess which one to keep.
-- Report every qualified name in the final answer, with the full paths it was created for.
+- Report every qualified name in the final answer, with the full paths it was created for and the shortened qualified name used.
 
 ## Update procedure
 

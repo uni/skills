@@ -44,7 +44,7 @@ Compare the disk listing with the stored entries:
 - **changed**: in both, with different observations, relations or `entityType`
 - **removed**: in the graph, not on disk
 
-Apply the naming and collision rules from `source-code-memory` before creating any name, including renaming an existing short-named entry to its qualified name. Do not overwrite a name that belongs to another path.
+Apply the naming and collision rules from `source-code-memory` before creating any name, including renaming an existing short-named entry to its qualified name. Keep qualified names as short as possible: use just one parent directory name plus the basename when that is unique, adding more ancestor directories only when needed. Do not overwrite a name that belongs to another path.
 
 ### 4. Create and update folders
 
