@@ -16,7 +16,7 @@ If the user gives no scope, ask which one they want before scanning.
 ## What to skip
 
 - `.git` folder content and any folder content starting with `.` in name. Just skip folder content scanning and add folder entity with observations: []
-- `node_modules` and other dependency folders
+- `node_modules`, `dist`, `bin` and other dependency folders
 - anything matched by the project's `.gitignore`
 
 Scan everything else within the scope, including hidden files that are not ignored.
