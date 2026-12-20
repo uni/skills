@@ -36,6 +36,14 @@ The filesystem comes first. The graph is a cache of it.
 
 **At the very end of a task**, after all changes are made and tested: if the task added, removed, renamed or moved files or folders, or changed components, services or dependencies, update the graph. If nothing structural changed, do nothing.
 
+## What to skip
+
+- `.git` folder content and any folder content starting with `.` in name. Just skip folder content scanning and add folder entity with observations: []
+- `node_modules` and other dependency folders
+- anything matched by the project's `.gitignore`
+
+Scan everything else within the scope, including hidden files that are not ignored.
+
 ## Entity model
 
 Every folder and every file is an entity. Names are the basename exactly as on disk. Files keep their extension.
